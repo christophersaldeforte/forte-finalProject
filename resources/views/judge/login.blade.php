@@ -1,21 +1,23 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Judge Login</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
-<body>
-<div class="container py-5">
-    <h1>Judge Portal</h1>
-    <form method="POST" action="{{ route('judge.login.submit') }}">
-        @csrf
-        <div class="mb-3">
-            <label class="form-label">Access Code</label>
-            <input type="text" name="access_code" class="form-control" required>
+@extends('layouts.app')
+
+@section('title', 'Judge Login')
+
+@section('content')
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-6">
+            <div class="card card-modern p-4">
+                <h1 class="h4 mb-3">Judge Portal</h1>
+                <p class="text-muted">Enter your judge access code to open the scoring page.</p>
+
+                <form method="POST" action="{{ route('judge.login.submit') }}">
+                    @csrf
+                    <div class="mb-3">
+                        <label class="form-label">Access Code</label>
+                        <input type="text" name="access_code" class="form-control" required>
+                    </div>
+                    <button class="btn btn-primary w-100">Login</button>
+                </form>
+            </div>
         </div>
-        <button class="btn btn-primary">Login</button>
-    </form>
-</div>
-</body>
-</html>
+    </div>
+@endsection
