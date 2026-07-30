@@ -53,7 +53,17 @@ class ContestController extends Controller
         $contest->load(['exposures.criteria', 'contestants', 'judges']);
         $exposure = $contest->exposures->first();
 
-        return view('contests.tabulate', compact('contest', 'exposure'));
+        $totals = [];
+        if ($exposure) {
+            $totals = $contest->scores()
+                ->where('exposure_id', $exposure->id)
+                ->get()
+                ->groupBy('contestant_id')
+                ->map(fn ($group) => $group->sum('final_score'))
+                ->toArray();
+        }
+
+        return view('contests.tabulate', compact('contest', 'exposure', 'totals'));
     }
 
     public function storeExposure(Contest $contest, Request $request)
@@ -65,6 +75,10 @@ class ContestController extends Controller
             'carry_over_percentage' => 'nullable|numeric',
             'top_n_qualifiers' => 'nullable|integer|min:0',
         ]);
+
+        $data['is_final'] = $data['is_final'] ?? false;
+        $data['carry_over_percentage'] = $data['carry_over_percentage'] ?? 0;
+        $data['top_n_qualifiers'] = $data['top_n_qualifiers'] ?? 0;
 
         $contest->exposures()->create($data);
 
